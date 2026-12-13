@@ -1,13 +1,25 @@
 # `sci-agent-guard`
 
+[![CI](https://github.com/ibenhanan5757-beep/sci-agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/ibenhanan5757-beep/sci-agent-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-green.svg)](https://github.com/ibenhanan5757-beep/sci-agent-guard/releases/tag/v1.0.0)
+
 Deterministic provenance, execution-transcript forensics, blind `AB/BA` evaluation, GoSkills routing, and stylometric guardrails for agentic scientific workflows.
 
 - **License:** MIT
 - **Python:** 3.10+ (zero mandatory third-party runtime dependencies)
-- **Author:** Benhanan El-Barqie ([ORCID `0009-0006-9744-4223`](https://orcid.org/0009-0006-9744-4223))
-- **Companion Visual Package:** [`rea-visual-verify`](https://github.com/ibenhanan5757-beep/rea-visual-verify)
+- **Author:** Benhanan El-Barqie ([ORCID `0009-0006-9744-4223`](https://orcid.org/0009-0006-9744-4223), MAN Insan Cendekia Pekalongan)
+- **Research Portal & Preprint PDF:** [https://ibenhanan5757-beep.github.io/](https://ibenhanan5757-beep.github.io/) · [Download 17-page Preprint & `repro_bundle.zip`](https://github.com/ibenhanan5757-beep/sci-agent-guard/releases/tag/v1.0.0)
 
 ![Architecture](docs/architecture.svg)
+
+## 3-Stage Verifiable Scientific Pipeline
+
+| Stage | Repository | Responsibility |
+|---|---|---|
+| Stage 1 · Acquisition | [`sci-lit-harvester`](https://github.com/ibenhanan5757-beep/sci-lit-harvester) | Multi-DB search, gap radar, snowballing, retraction check, writes `_manifest.json`, PDF & AST stoichiometry |
+| Stage 2 · Provenance & Eval | **`sci-agent-guard`** (this repo) | Consumes `_manifest.json` 1:1, audits JSONL execution traces, `AB/BA` blinding, `STOP@k`, FTS5 routing, stylometry |
+| Stage 3 · Visual Parity | [`rea-visual-verify`](https://github.com/ibenhanan5757-beep/rea-visual-verify) | CPU-only SSIM, EdgeIoU, CIELAB $\Delta E_{2000}$, INT8 DINOv2, infographic OKLab/OCR parity, Figma/vector mutation gate |
 
 ## Why `sci-agent-guard`?
 

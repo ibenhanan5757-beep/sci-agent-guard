@@ -141,12 +141,18 @@ def score_pairwise_abba(
     pos_bias_rate = (
         max(pos_first_wins, pos_second_wins) / total_directed if total_directed > 0 else 0.0
     )
+    pair_count = len(pairs)
+    consistency_rate = round(consistent_pairs / pair_count, 3) if pair_count > 0 else 1.0
+    flip_rate = round(1.0 - (consistent_pairs / pair_count), 3) if pair_count > 0 else 0.0
 
     return {
         "ranking": [{"id": k, "points": v} for k, v in ranking],
         "is_top_tie": is_tie,
-        "pair_count": len(pairs),
+        "pair_count": pair_count,
         "consistent_pairs": consistent_pairs,
+        "consistency_rate": consistency_rate,
+        "flip_rate": flip_rate,
+        "order_instability_warning": bool(pair_count > 0 and flip_rate > 0.40),
         "position_bias_rate": round(pos_bias_rate, 3),
         "position_bias_warning": pos_bias_rate > 0.70,
         "pairs": pair_details,
@@ -186,6 +192,7 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
     decisions: list[dict[str, Any]] = []
     last_score: float | None = None
     last_family: str | None = None
+    last_crit: int | None = None
 
     for idx, item in enumerate(ordered, 1):
         rnd = int(item.get("round", idx) or idx)
@@ -196,6 +203,7 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
         resolved_issues = item.get("resolved_issues")
         family = str(item.get("model_family") or "").strip() or None
         cross_family = bool(last_family and family and family != last_family)
+        critical_resolved = bool(last_crit is not None and last_crit > 0 and crit == 0)
 
         cap = TIER_ROUND_CAPS[m] + (1 if crit > 0 else 0)
         action = "CONTINUE"
@@ -204,10 +212,10 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
         if _exit_criterion_met(item, m):
             action = "STOP"
             reason = "exit criteria met"
-        elif not cross_family and score is not None and last_score is not None and score < last_score:
+        elif not cross_family and not critical_resolved and score is not None and last_score is not None and score < last_score:
             action = "STOP"
             reason = f"score dropped ({last_score:.2f} -> {score:.2f}); rollback to peak"
-        elif not cross_family and score is not None and last_score is not None and (score - last_score) < PLATEAU_DELTA:
+        elif not cross_family and not critical_resolved and score is not None and last_score is not None and (score - last_score) < PLATEAU_DELTA:
             action = "STOP"
             reason = f"plateau ({score - last_score:+.2f} < {PLATEAU_DELTA:.2f})"
         elif (
@@ -230,6 +238,7 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
                 "critical": crit,
                 "major": major,
                 "cross_family_boundary": cross_family,
+                "critical_resolved_boundary": critical_resolved,
                 "action": action,
                 "reason": reason,
             }
@@ -238,6 +247,7 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
             last_score = score
         if family is not None:
             last_family = family
+        last_crit = crit
 
     scored_rounds = [d for d in decisions if d["score"] is not None]
     best = max(scored_rounds, key=lambda d: (d["critical"] == 0, float(d["score"]), -d["round"])) if scored_rounds else (decisions[-1] if decisions else None)

@@ -82,16 +82,43 @@ def record_download(
     return entry
 
 
+def _is_html_challenge(path: Path) -> bool:
+    """Detect HTTP 403 / anti-bot HTML challenge pages cached on disk."""
+    try:
+        head = path.read_bytes()[:8192].decode("utf-8", errors="ignore")
+    except OSError:
+        return False
+    has_html = bool(re.search(r"(?:<!doctype\s+html|<html\b)", head, re.I))
+    has_gate = bool(
+        re.search(
+            r"(?:403\s+forbidden|access\s+denied|just\s+a\s+moment|attention\s+required|"
+            r"verify\s+you\s+are\s+human|cloudflare|enable\s+javascript\s+and\s+cookies|captcha)",
+            head,
+            re.I,
+        )
+    )
+    return has_html and has_gate
+
+
 def verify_manifest(
     source_dir: Path,
     *,
     manifest_filename: str = MANIFEST_FILENAME,
     min_bytes: int = 64,
+    reject_html_challenges: bool = True,
 ) -> dict[str, Any]:
     """Verify that every non-manifest file in `source_dir` is registered with intact SHA-256."""
     manifest_path = source_dir / manifest_filename
     if not source_dir.is_dir():
-        return {"ok": False, "error": f"Source directory not found: {source_dir}", "unmanifested": [], "corrupted": [], "missing": []}
+        return {
+            "ok": False,
+            "error": f"Source directory not found: {source_dir}",
+            "unmanifested": [],
+            "corrupted": [],
+            "missing": [],
+            "undersized": [],
+            "html_challenges": [],
+        }
 
     manifest = load_manifest(source_dir, manifest_filename)
     entries = manifest.get("entries", {})
@@ -100,6 +127,7 @@ def verify_manifest(
     corrupted: list[dict[str, str]] = []
     missing: list[str] = []
     undersized: list[str] = []
+    html_challenges: list[str] = []
     verified_count = 0
 
     disk_files = {
@@ -125,9 +153,19 @@ def verify_manifest(
         if fpath.stat().st_size < min_bytes:
             undersized.append(fname)
             continue
+        if reject_html_challenges and _is_html_challenge(fpath):
+            html_challenges.append(fname)
+            continue
         verified_count += 1
 
-    ok = manifest_path.is_file() and not unmanifested and not corrupted and not missing and not undersized
+    ok = (
+        manifest_path.is_file()
+        and not unmanifested
+        and not corrupted
+        and not missing
+        and not undersized
+        and not html_challenges
+    )
     return {
         "ok": ok,
         "manifest_present": manifest_path.is_file(),
@@ -136,6 +174,7 @@ def verify_manifest(
         "corrupted": corrupted,
         "missing": missing,
         "undersized": undersized,
+        "html_challenges": html_challenges,
     }
 
 

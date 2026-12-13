@@ -63,6 +63,23 @@ class TestForensics(unittest.TestCase):
             self.assertTrue(res["ok"])
             self.assertEqual(res["stats"]["retrieval_commands"], 1)
 
+    def test_audit_transcript_normalizes_mixed_case_and_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tr = Path(tmp) / "evasion.jsonl"
+            events = [
+                {
+                    "role": "coordinator",
+                    "tool_calls": [
+                        {"name": "write_file", "args": {"Path": r"D:\Proj\Riset\Teks\a.md"}},
+                        {"name": "edit_file", "args": {"Path": r"D:\proj\riset\foo\..\teks\stub.md"}},
+                    ],
+                }
+            ]
+            tr.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+            res = audit_transcript(tr)
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["stats"]["source_cache_writes"], 2)
+
     def test_check_workflow_script_ast_catches_all_invariants(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             wf = Path(tmp) / "wf_bad.py"

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import json
+import posixpath
 import re
 import textwrap
 from pathlib import Path
@@ -120,7 +121,11 @@ def audit_transcript(
                 )
 
             if name in {"write_file", "edit_file"}:
-                target_path = str(args.get("Path") or args.get("path") or "").replace("\\", "/")
+                raw_target = str(args.get("Path") or args.get("path") or "").strip()
+                cleaned_target = raw_target.replace("\\", "/")
+                if cleaned_target.startswith("//?/"):
+                    cleaned_target = cleaned_target[4:]
+                target_path = posixpath.normpath(cleaned_target) if cleaned_target else ""
                 if target_path and src_dir_pat.search(target_path):
                     stats["source_cache_writes"] += 1
                     critical.append(

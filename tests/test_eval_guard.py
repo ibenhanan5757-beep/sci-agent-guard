@@ -137,6 +137,34 @@ class TestEvalGuard(unittest.TestCase):
         with self.assertRaises(ValueError):
             decide_loop([{"round": 1, "score": 7.0}], mode="unknown")
 
+    def test_decide_loop_allows_dip_when_critical_resolved(self) -> None:
+        hist = [
+            {"round": 1, "score": 8.5, "critical": 1, "major": 2, "below_floor": 0},
+            {"round": 2, "score": 7.5, "critical": 0, "major": 6, "below_floor": 0},
+        ]
+        res = decide_loop(hist, mode="standard")
+        self.assertEqual(res["action"], "CONTINUE")
+        self.assertTrue(res["history"][1]["critical_resolved_boundary"])
+
+    def test_score_pairwise_abba_catches_symmetric_canceling_flips(self) -> None:
+        comps = [
+            {"a": "A1", "b": "B1", "winner": "A1"},
+            {"a": "B1", "b": "A1", "winner": "B1"},
+            {"a": "A2", "b": "B2", "winner": "A2"},
+            {"a": "B2", "b": "A2", "winner": "B2"},
+            {"a": "A3", "b": "B3", "winner": "B3"},
+            {"a": "B3", "b": "A3", "winner": "A3"},
+            {"a": "A4", "b": "B4", "winner": "B4"},
+            {"a": "B4", "b": "A4", "winner": "A4"},
+        ]
+        res = score_pairwise_abba(comps)
+        self.assertEqual(res["consistent_pairs"], 0)
+        self.assertEqual(res["consistency_rate"], 0.0)
+        self.assertEqual(res["flip_rate"], 1.0)
+        self.assertEqual(res["position_bias_rate"], 0.5)
+        self.assertFalse(res["position_bias_warning"])
+        self.assertTrue(res["order_instability_warning"])
+
 
 if __name__ == "__main__":
     unittest.main()

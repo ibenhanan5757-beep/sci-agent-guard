@@ -79,6 +79,21 @@ class TestProvenance(unittest.TestCase):
             self.assertFalse(res2["ok"])
             self.assertEqual(res2["missing"], ["tiny.md"])
 
+    def test_verify_manifest_rejects_html_challenge_pages(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src_dir = Path(tmp) / "teks"
+            src_dir.mkdir()
+            chal = src_dir / "blocked.md"
+            chal.write_text(
+                "<!DOCTYPE html><html><head><title>403 Forbidden - Cloudflare</title></head>"
+                "<body>Just a moment... Verify you are human before continuing.</body></html>",
+                encoding="utf-8",
+            )
+            record_download(src_dir, chal, source_url="https://example.org/blocked")
+            res = verify_manifest(src_dir, min_bytes=64)
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["html_challenges"], ["blocked.md"])
+
     def test_normalize_number_token(self) -> None:
         self.assertEqual(normalize_number_token("21.6 %"), "21.6%")
         self.assertEqual(normalize_number_token("1,200.5"), "1200.5")

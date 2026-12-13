@@ -1,0 +1,761 @@
+[
+  {
+    "id": "rea-poster-skeleton",
+    "judul": "Bedah Poster, OCR Tipografi, & Ekstraksi Skeleton Spasial",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D01_REVERSE_VISUAL",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-infografis/tools/rea_poster.py\" decompose \"<gambar_atau_kode>\" --out \"<P>/rea-out\"",
+    "support": "Skill `workflow-infografis/skills/rea-poster/SKILL.md` & DB `workflow-infografis/database/rea-poster/corpus.sqlite` (200+ poster terstruktur).",
+    "check": "Periksa `<P>/rea-out/POSTER.md`, `breakdown.json`, dan `report.html` (cek `anti_bento`, metrik OCR, dan proporsi whitespace).",
+    "avoid": "Jangan menulis hasil decompose ke `workflow-infografis/database/`; wajib arahkan `--out` ke proyek aktif.",
+    "intent_keywords": [
+      "bedah poster",
+      "ekstrak layout poster",
+      "analisis komposisi poster",
+      "skeleton spasial",
+      "ukur whitespace font poster",
+      "database poster juara",
+      "compare poster",
+      "anti bento",
+      "decompose poster",
+      "reverse engineer poster",
+      "ciri khas poster",
+      "katalog poster"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis"
+    ]
+  },
+  {
+    "id": "yt-ekstrak-klip-broll",
+    "judul": "Pemotongan Klip Video Presisi Keyframe & Ekstraksi B-Roll/Wiki",
+    "proyek_asal": "workflow-yt-gta6",
+    "domain": "D02_VIDEO_YOUTUBE",
+    "tier_portabilitas": "AMBIL_POLA",
+    "start": "python \"<workspace>/workflow-yt-gta6/tools/ekstrak_klip.py\" --help (cek subperintah `potong` & `dedup`, atau `gudang_video.py`)",
+    "support": "Skill `workflow-yt-gta6/skills/t2-ekstraksi-klip/youtube-content/SKILL.md` + `pindai_broll_gta6.py` + `unduh_dan_petakan_broll_gta6.py`.",
+    "check": "Verifikasi durasi & keyframe hasil potong via `ffprobe` dan inspeksi contact sheet frame.",
+    "avoid": "Jangan mutasi `workflow-yt-gta6/state/gudang_video_broll.json`; pakai `--tanpa-sinkron-gudang` atau adaptasi fungsi potong ke proyek aktif.",
+    "intent_keywords": [
+      "potong klip video",
+      "cut youtube clip",
+      "ekstrak b-roll",
+      "trim video akurat",
+      "force keyframes at cuts",
+      "ambil cuplikan video",
+      "dedup klip",
+      "gudang video",
+      "crop hud video",
+      "potong adegan cutscene"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-yt-gta6"
+    ]
+  },
+  {
+    "id": "yt-transkrip-sosmed-rp0",
+    "judul": "Riset & Scraping Sosmed Rp0: X/Twitter, YouTube, Reddit, & HN (`sapuan_sosmed.py`)",
+    "proyek_asal": "tools-workflow",
+    "domain": "D02_VIDEO_YOUTUBE",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/tools-workflow/sapuan_sosmed.py\" cari \"<kueri>\" --tingkat standar --out \"<P>/_sosmed.json\" (atau `baca \"<URL>\"`, `--url-x <URL>`)",
+    "support": "Jalankan `sapuan_sosmed.py doctor` lebih dulu; untuk sintesis multi-agen pakai `wf_riset_sosmed.py` via `run_workflow` + plugin `tavily` (`site:x.com`).",
+    "check": "Periksa JSON hasil ranking Weighted RRF dan field `teks_timestamp` / `post_x_oembed` / `error` (jangan mengarang bila blokir/login wall).",
+    "avoid": "Jangan menulis output sementara ke `tools-workflow/`; wajib tulis ke `--out` proyek aktif, dan jangan bypass login wall/CAPTCHA.",
+    "intent_keywords": [
+      "transkrip youtube",
+      "ambil subtitle youtube",
+      "cari diskusi reddit",
+      "hacker news",
+      "pendapat praktisi",
+      "panen komentar youtube",
+      "cari video youtube",
+      "baca url youtube",
+      "riset sosmed",
+      "transcript yt",
+      "x oembed",
+      "scraping x",
+      "scrape x",
+      "scrape twitter",
+      "twitter",
+      "ambil tweet",
+      "thread x",
+      "postingan x",
+      "cari di x",
+      "wf_riset_sosmed",
+      "xurl"
+    ],
+    "folder_pemilik_setara": [
+      "tools-workflow",
+      "workflow-yt-gta6"
+    ]
+  },
+  {
+    "id": "bedah-video-rea",
+    "judul": "Bedah Anatomi Video, Pacing, Beat Sheet, & Contact Sheet (`rea-video`)",
+    "proyek_asal": "tools-motion",
+    "domain": "D02_VIDEO_YOUTUBE",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Baca `<workspace>/tools-motion/rea-video/AGENTS.md` atau bungkusnya `<workspace>/workflow-yt-gta6/tools/bedah_video_rea.py`",
+    "support": "Skill `workflow-yt-gta6/skills/rea-video-bedah/SKILL.md`, `workflow-video-ai/skills/film-ai/rea-video/SKILL.md`, & `tools-motion/video-shotcraft/`.",
+    "check": "Pastikan menghasilkan `VIDEO.md` + contact sheet terukur dan periksa via `read_file`.",
+    "avoid": "Jangan mengubah file di `tools-motion/`; simpan seluruh hasil analisis video di folder proyek aktif.",
+    "intent_keywords": [
+      "bedah video",
+      "analisis pacing video",
+      "dekonstruksi video",
+      "beat sheet video",
+      "contact sheet video",
+      "stems audio video",
+      "VIDEO.md",
+      "gaya editing youtube",
+      "reverse engineer video",
+      "shot breakdown"
+    ],
+    "folder_pemilik_setara": [
+      "tools-motion",
+      "workflow-yt-gta6",
+      "workflow-video-ai",
+      "lomba-pln-mobile"
+    ]
+  },
+  {
+    "id": "qc-teknis-video-audio",
+    "judul": "QC Teknis Video/Audio (`-14 LUFS`, `bt709`, Drift, Subtitle `.SRT`/`.ASS`)",
+    "proyek_asal": "workflow-yt-gta6",
+    "domain": "D02_VIDEO_YOUTUBE",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-video-ai/tools/qc_video.py\" \"<video.mp4>\" (atau `workflow-yt-gta6/tools/qc_video_base.py` & `buat_subtitle.py`)",
+    "support": "`workflow-yt-gta6/tools/render_video.py` untuk referensi FFmpeg two-pass `loudnorm` & `CONCURRENCY=1`.",
+    "check": "Pastikan metrik `-14 LUFS`, `true peak <= -1 dBTP`, `yuv420p`, `bt709`, dan drift `<= 150 ms` lolos.",
+    "avoid": "Jangan jalankan render FFmpeg paralel di PC RAM 11,7 GB non-GPU; patuhi `CONCURRENCY=1`.",
+    "intent_keywords": [
+      "cek loudness video",
+      "lufs",
+      "true peak",
+      "audit video",
+      "qc video",
+      "sinkronisasi audio",
+      "buat subtitle srt ass",
+      "render ffmpeg two pass",
+      "ducking audio",
+      "cek bt709 yuv420p"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-yt-gta6",
+      "workflow-video-ai",
+      "lomba-pln-mobile"
+    ]
+  },
+  {
+    "id": "deep-research-multi-pilar",
+    "judul": "Orkestrasi Deep Research Multi-Pilar (Sosmed, Paper Ilmiah, Web/Tavily, & Gemini Deep Research)",
+    "proyek_asal": "tools-workflow",
+    "domain": "D03_RISET_AKADEMIK_DATA",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Sosmed: `python \"<workspace>/tools-workflow/sapuan_sosmed.py\" cari \"<q>\" --tingkat dalam` (`wf_riset_sosmed.py` via `run_workflow`) + Ilmiah: `<workspace>/new idea/tools/cari_sumber.py`",
+    "support": "Skill global `tavily-research`, `gemini-api-cli` (Deep Research), & `riset-upgrade-maksimal`.",
+    "check": "Triangulasi minimal 2-4 pilar dengan tautan/DOI/URL terverifikasi dan catat jujur sumber yang gagal diakses.",
+    "avoid": "DILARANG menulis berkas ke `<workspace>/new idea\\` atau `tools-workflow/` dari proyek lain; arahkan semua output ke proyek aktif.",
+    "intent_keywords": [
+      "deep research",
+      "deepresearch",
+      "riset mendalam",
+      "investigasi lintas sumber",
+      "tavily research",
+      "wf_riset_sosmed",
+      "cari_sumber",
+      "gemini-api-cli"
+    ],
+    "folder_pemilik_setara": [
+      "tools-workflow"
+    ]
+  },
+  {
+    "id": "riset-paper-doi-garuda",
+    "judul": "Riset Paper Ilmiah, Jurnal Indonesia Garuda, & Verifikasi Retraksi DOI",
+    "proyek_asal": "new idea",
+    "domain": "D03_RISET_AKADEMIK_DATA",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/new idea/tools/cari_sumber.py\" cari \"<kueri>\" --db openalex,arxiv,garuda --dari 2022 --n 10",
+    "support": "Skill `new idea/skills/naskah/indonesia-gov-apis/SKILL.md` + `new idea/tools/cari_data.py` + subperintah `doi`/`teks`/`halaman`.",
+    "check": "Verifikasi setiap DOI dengan `cari_sumber.py doi <DOI>` dan pastikan status bukan retracted.",
+    "avoid": "DILARANG menulis file atau `--simpan-teks` ke dalam `<workspace>/new idea\\` dari proyek luar; arahkan ke folder proyek aktif atau stdout.",
+    "intent_keywords": [
+      "cari paper",
+      "jurnal ilmiah",
+      "garuda sinta",
+      "openalex arxiv semantic pubmed",
+      "verifikasi doi",
+      "cek retraksi",
+      "cari regulasi",
+      "data bps pemerintah",
+      "kutipan apa 7",
+      "unduh teks penuh paper",
+      "ambil halaman web utuh",
+      "fda uji klinis"
+    ],
+    "folder_pemilik_setara": [
+      "new idea",
+      "workflow-website"
+    ]
+  },
+  {
+    "id": "ekstrak-pdf-halaman",
+    "judul": "Ekstraktor PDF Per Halaman, Tabel Markdown, & Fallback OCR",
+    "proyek_asal": "new idea",
+    "domain": "D03_RISET_AKADEMIK_DATA",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/new idea/tools/baca_pdf.py\" \"<berkas.pdf>\" --md --out \"<P>/ekstrak-pdf.txt\"",
+    "support": "Tambahkan `--ocr` bila PDF berupa hasil pindaian gambar, atau `--halaman 1-5` untuk rentang tertentu.",
+    "check": "Periksa file `--out` memuat penanda halaman eksplisit untuk sitasi akurat.",
+    "avoid": "Jangan simpan output ekstrak ke dalam `new idea/`; wajib arahkan `--out` ke folder proyek aktif.",
+    "intent_keywords": [
+      "baca pdf",
+      "ekstrak pdf",
+      "pdf per halaman",
+      "pdf scan ocr",
+      "ekstrak juknis pdf",
+      "tabel di pdf",
+      "pdf guidebook",
+      "kutip nomor halaman pdf"
+    ],
+    "folder_pemilik_setara": [
+      "new idea",
+      "workflow-website",
+      "workflow-belajar"
+    ]
+  },
+  {
+    "id": "audit-klaim-dan-sitasi",
+    "judul": "Audit Klaim Data, Peta Klaim, & Anti-Sitasi-Yatim",
+    "proyek_asal": "new idea",
+    "domain": "D03_RISET_AKADEMIK_DATA",
+    "tier_portabilitas": "AMBIL_POLA",
+    "start": "python \"<workspace>/new idea/tools/cek_klaim.py\" --help (dan `lint_kutipan.py` / `workflow-infografis/tools/cek_klaim.py`)",
+    "support": "Pola peta klaim `1 ID = 1 kalimat` dan daftar cek anti-sitasi-yatim di `new idea/skills/naskah/academic-revision-checklist/`.",
+    "check": "Skrip wajib exit `0` dengan `0` angka yatim dan `0` `[PERLU SUMBER]` tersisa.",
+    "avoid": "Jangan menulis atau mengubah berkas apa pun di `new idea/`; gunakan struktur logika ceknya pada proyek aktif.",
+    "intent_keywords": [
+      "cek klaim",
+      "audit sitasi",
+      "angka tanpa sumber",
+      "sitasi yatim",
+      "fact check naskah",
+      "validasi data kutipan",
+      "lint kutipan",
+      "1 id 1 kalimat"
+    ],
+    "folder_pemilik_setara": [
+      "new idea",
+      "workflow-infografis",
+      "workflow-website"
+    ]
+  },
+  {
+    "id": "cutout-png-rgba",
+    "judul": "Pembuat Cutout PNG RGBA Transparan, Despill, & Bayangan Lunak",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D04_OLAH_ASET_GRAFIS",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-infografis/tools/buat_cutout.py\" \"<input.png>\" \"<P>/aset/out.png\" --despill --defringe (atau `mesin_visual_v3.py poles-cutout`)",
+    "support": "`mesin_visual_v3.py poles-cutout` mendukung `--hapus-putih` & `--max-side` untuk aset high-res Figma/Deck.",
+    "check": "Inspeksi PNG hasil via `read_file` untuk memastikan tepi bersih tanpa halo putih/magenta.",
+    "avoid": "Jangan masukkan gambar cutout kompleks ke `vtracer`; biarkan sebagai High-Res PNG RGBA.",
+    "intent_keywords": [
+      "hapus background",
+      "remove background",
+      "cutout png transparan",
+      "despill",
+      "defringe",
+      "hapus hijau magenta putih",
+      "bayangan lunak objek",
+      "poles cutout",
+      "rgba cutout"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis",
+      "new idea",
+      "workflow-yt-gta6"
+    ]
+  },
+  {
+    "id": "vektorisasi-svg-bezier",
+    "judul": "Vektorisasi Gambar Datar Menjadi SVG `<path>` Kurva Bezier (`vtracer`)",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D04_OLAH_ASET_GRAFIS",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-infografis/tools/vektorisasi_aset.py\" buat-svg \"<ref.png>\" --out-svg \"<P>/aset/<nama>.svg\" --out-png \"<P>/aset/<nama>_prev.png\"",
+    "support": "Untuk ikon 2–4 warna datar; gunakan `--palet` agar warna selaras dengan palet proyek.",
+    "check": "Buka `_prev.png` via `read_file` dan pastikan jumlah warna/sudut bersih tanpa noise speckle.",
+    "avoid": "Dilarang dipakai untuk foto, manusia, atau diorama 3D kompleks (pakai PNG RGBA cutout).",
+    "intent_keywords": [
+      "vektorisasi svg",
+      "png ke svg",
+      "convert png to svg",
+      "vtracer",
+      "kurva bezier",
+      "trace icon",
+      "ubah ilustrasi jadi vektor",
+      "svg editable figma"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis"
+    ]
+  },
+  {
+    "id": "headline-wordmark-2d",
+    "judul": "Tipografi Headline 2D Vektor, Lockup Wordmark, & Cek OCR (`0%` Typo)",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D04_OLAH_ASET_GRAFIS",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-infografis/tools/buat_wordmark.py\" buat-2d --baris1 \"...\" --baris2 \"...\" (atau `mesin_headline_2d.py`)",
+    "support": "`paket_font.py` & `skills/palet-font/katalog-font-pack.json` + `pilih_palet.py` (`katalog-palet.json`).",
+    "check": "Jalankan `buat_wordmark.py cek-ocr` dan lihat preview PNG via `read_file` untuk memastikan `0%` typo.",
+    "avoid": "Jangan hardcode 1 preset gaya terus-menerus; variasikan 6 preset di `mesin_headline_2d.py`.",
+    "intent_keywords": [
+      "buat wordmark",
+      "judul poster vektor",
+      "headline 2d",
+      "tipografi 3 jalur",
+      "lockup judul",
+      "svg teks kurva",
+      "fonttools",
+      "judul anti typo",
+      "stabilo title"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis"
+    ]
+  },
+  {
+    "id": "pictographic-data-art-svg",
+    "judul": "Generator Grafik Data-Art SVG Deterministik & Pembatas Gelombang",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D04_OLAH_ASET_GRAFIS",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-infografis/tools/mesin_visual_v3.py\" buat-data-art --data-json \"<data.json>\" --out \"<P>/aset/chart.svg\" (atau `buat-gelombang`)",
+    "support": "Untuk grafik ilmiah/akademik di esai/web, cek juga `<workspace>/new idea/tools/buat_visual.py` + skill `lieflat-charts` / `nature-figure-craft`.",
+    "check": "Inspeksi visual hasil SVG/PNG dan cocokkan angka dengan tabel sumber.",
+    "avoid": "Dilarang meminta generator gambar AI menggambar grafik/angka statistik.",
+    "intent_keywords": [
+      "grafik svg",
+      "chart data art",
+      "pictographic chart",
+      "pembatas gelombang svg",
+      "visualisasi data deterministik",
+      "layered waves",
+      "diagram statistik tanpa ai"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis"
+    ]
+  },
+  {
+    "id": "generator-gambar-cli",
+    "judul": "Generator Gambar AI CLI (`codex_img.py` & Google Pics `gpics.py`) + Cek Prompt",
+    "proyek_asal": "workflow-ai-art",
+    "domain": "D05_GENERATOR_GAMBAR_FILM",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-ai-art/tools/cek_prompt.py\" \"<prompt>\" -> lalu `codex_img.py` / `gpics.py` (dengan izin user)",
+    "support": "`preflight_produksi.py` untuk cek auth, kapabilitas resolusi, & estimasi kredit sebelum produksi.",
+    "check": "Pastikan `cek_prompt.py` bersih dari kata booster terlarang dan inspeksi hasil gambar via `read_file`.",
+    "avoid": "Wajib minta izin eksplisit pengguna sebelum mengeksekusi panggilan generator gambar berbiaya/berkuota; jangan ubah `.gpics_session`.",
+    "intent_keywords": [
+      "generate gambar ai",
+      "codex img",
+      "gpics",
+      "pics.new",
+      "imagegen cli",
+      "linter prompt gambar",
+      "cek prompt ai art",
+      "preflight kredit gambar",
+      "referensi style gambar"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-ai-art",
+      "workflow-infografis"
+    ]
+  },
+  {
+    "id": "film-ai-gflow-stickman",
+    "judul": "Otomasi Produksi Film AI (`gflow-cli` Flow) & Video Stickman",
+    "proyek_asal": "workflow-video-ai",
+    "domain": "D05_GENERATOR_GAMBAR_FILM",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-video-ai/tools/jembatan_gflow.py\" cek-sistem (atau `jembatan_stickman.py` / `lomba-pln-mobile/tools/kit_film_ai.py`)",
+    "support": "Skill `workflow-video-ai/skills/film-ai/` (`seedance-camera`, `seedance-motion`, `seedance-lighting`, `gflow-cli`).",
+    "check": "Gunakan `--dry-run` dulu sebelum eksekusi kredit, dan audit klip akhir via `kit_film_ai.py cek-klip`.",
+    "avoid": "Dilarang melewati batas kredit (`--max-credits`) dan dilarang menyembunyikan deklarasi media sintetis.",
+    "intent_keywords": [
+      "google flow",
+      "gflow cli",
+      "veo 3",
+      "omni 1.2 flash",
+      "video stickman",
+      "film ai",
+      "poles klip",
+      "crop set",
+      "frame akhir",
+      "seedance prompt"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-video-ai",
+      "lomba-pln-mobile"
+    ]
+  },
+  {
+    "id": "visual-diff-1to1-ss",
+    "judul": "Pembanding Visual 1:1 (OpenCV/CIELAB/DINOv2) & Bedah Screenshot Referensi",
+    "proyek_asal": "workflow-roblox",
+    "domain": "D01_REVERSE_VISUAL",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-roblox/tools/bedah_referensi_ss.py\" \"<gambar.png>\" --out-md \"<P>/bedah-ss.md\" --out-json \"<P>/bedah-ss.json\" (atau `visual_match_engine.py`)",
+    "support": "`workflow-roblox/tools/cek_visual_slop.py` & `workflow-ai-art/tools/cek_kembar_ai_art.py` (dHash 64-bit).",
+    "check": "Inspeksi strip side-by-side & skor diff CIELAB/SSIM/DINOv2 pada JSON output.",
+    "avoid": "Gunakan `--no-dinov2` bila model ONNX lokal belum diunduh agar tetap cepat di CPU non-GPU.",
+    "intent_keywords": [
+      "bandingkan visual 1:1",
+      "kemiripan dua gambar",
+      "bedah screenshot",
+      "ekstrak palet dari screenshot",
+      "dinov2 similarity",
+      "cielab diff",
+      "deteksi visual ai slop",
+      "contact sheet side by side"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-roblox"
+    ]
+  },
+  {
+    "id": "scraper-referensi-ig",
+    "judul": "Panen & Katalog Referensi Desain/Art/Logo Pemenang Lomba dari Instagram",
+    "proyek_asal": "workflow-infografis",
+    "domain": "D06_SCRAPING_KOMPETITOR_PASAR",
+    "tier_portabilitas": "AMBIL_POLA",
+    "start": "Lihat `workflow-infografis/tools/sapu_ig_infografis.py`, `workflow-ai-art/tools/sapu_ig_kompetitor.py`, atau `workflow-logo/tools/sapu_ig_logo_maskot.py` (untuk galeri kurasi: `buat_galeri.py`)",
+    "support": "Database lokal siap baca: `workflow-infografis/database/katalog.json`, `workflow-logo/database/corpus_logo.sqlite`, `workflow-ai-art/database/corpus_ai_art.sqlite`.",
+    "check": "Cek dulu katalog lokal sebelum melakukan scraping live agar hemat waktu & bebas blokir.",
+    "avoid": "Dilarang menyentuh atau menyalin file `.ig_session` milik proyek lain.",
+    "intent_keywords": [
+      "scrape instagram",
+      "referensi pemenang lomba ig",
+      "kompetitor instagram",
+      "katalog logo maskot",
+      "katalog poster juara",
+      "galeri kurasi html",
+      "saring.html"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-infografis",
+      "workflow-ai-art",
+      "workflow-logo"
+    ]
+  },
+  {
+    "id": "patroli-dan-bedah-juknis-lomba",
+    "judul": "Patroli Lomba Harian, Bedah Batch Juknis, & Sinkronisasi Agenda",
+    "proyek_asal": "asisten-agy",
+    "domain": "D06_SCRAPING_KOMPETITOR_PASAR",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Baca `<workspace>/asisten-agy/SKILL.md` dan gunakan `scripts/hermes_lomba_pagi.py` / `scripts/bedah_batch_juknis.py`",
+    "support": "Sidecar `daily-cari-lomba` + skill `cari-lomba` & `lomba-register` + Google Sheets MCP (`gsheets`).",
+    "check": "Pastikan jadwal tenggat dan tautan resmi terverifikasi sebelum dicatat.",
+    "avoid": "Ingat `cari-lomba` adalah junction ke `asisten-agy`; jangan mengubah state patroli harian tanpa konteks tugas lomba.",
+    "intent_keywords": [
+      "cari lomba",
+      "info lomba terbaru",
+      "patroli lomba",
+      "agenda lomba",
+      "bedah juknis batch",
+      "pengumuman lomba",
+      "daftar lomba"
+    ],
+    "folder_pemilik_setara": [
+      "asisten-agy",
+      "cari-lomba"
+    ]
+  },
+  {
+    "id": "pipeline-3d-blender-blockbench",
+    "judul": "Pipeline Aset 3D Headless Blender 5.3, QA glTF, & Blockbench MCP",
+    "proyek_asal": "workflow-roblox",
+    "domain": "D07_GAME_3D_ENGINE",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-roblox/tools/blender_asset_pipeline.py\" doctor (lalu `buat-dan-uji` / `qa` / `audit-glb`)",
+    "support": "Skill `workflow-roblox/skills/3d/blender-roblox/SKILL.md` & `<workspace>/tools-mcp/blockbench-mcp/skills/blockbench-mcp-modeling/SKILL.md`.",
+    "check": "Jalankan `blender_asset_pipeline.py qa` & `review` lalu inspeksi screenshot multi-sudut via `read_file`.",
+    "avoid": "Perhatikan skala `1 stud = 0.28 m` bila dipakai di luar Roblox; arahkan `--out` dan `--out-glb` ke proyek aktif.",
+    "intent_keywords": [
+      "blender headless",
+      "buat model 3d",
+      "audit glb gltf",
+      "polygon budget",
+      "low poly 3d",
+      "blockbench",
+      "voxel model",
+      "render multi sudut 3d",
+      "trimesh"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-roblox",
+      "tools-mcp"
+    ]
+  },
+  {
+    "id": "audit-kode-game-2d-3d",
+    "judul": "Linter Statis Luau (Roblox) & GDScript 4 (Godot) + Olah Sprite 2D",
+    "proyek_asal": "workflow-godot-sidescroll",
+    "domain": "D07_GAME_3D_ENGINE",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Godot: `python \"<workspace>/workflow-godot-sidescroll/tools/audit_gdscript_statis.py\"` + `olah_aset_2d.py` | Roblox: `workflow-roblox/tools/audit_luau_statis.py`",
+    "support": "Skill `godot-gdscript-patterns`, `roblox-brain/roblox-security`, & database `workflow-roblox/catatan/indeks_ilmu_roblox.sqlite` (`cari_ilmu_roblox.py`).",
+    "check": "Pastikan linter statis exit `0` sebelum menjalankan playtest di engine.",
+    "avoid": "Untuk Roblox, perhatikan 7 Titik Stop dan jangan publish/hapus objek non-agen tanpa persetujuan.",
+    "intent_keywords": [
+      "audit gdscript",
+      "lint godot",
+      "olah sprite 2d",
+      "spritesheet",
+      "audit luau",
+      "keamanan roblox remoteevent",
+      "cek aset godot",
+      "tscn tres"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-godot-sidescroll",
+      "workflow-roblox"
+    ]
+  },
+  {
+    "id": "audit-prosa-anti-slop",
+    "judul": "Audit Pola Tulisan AI (`audit_ai.py` L1/L3/L24) & Pemeriksa Prosa EN/ID",
+    "proyek_asal": "new idea",
+    "domain": "D08_DOKUMEN_NASKAH_PEDAGOGI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/new idea/tools/audit_ai.py\" --help (atau `periksa_en.py` untuk naskah EN; `workflow-yt-gta6/tools/lint_naskah.py` untuk skrip narasi)",
+    "support": "Skill `new idea/skills/naskah/humanize-skills/SKILL.md`, `anti-defensive-writing`, & `anti-slop-universal/skills/humanize-skills`.",
+    "check": "Audit terpisah pada L1 (pola), L3 (ritme), & L24 (pembaca-penutur) tanpa menghapus fakta/sitasi.",
+    "avoid": "DILARANG keras membuat atau memakai teknik pengakal/penyelubung detektor AI; gunakan hanya untuk kejernihan prosa manusiawi.",
+    "intent_keywords": [
+      "audit tulisan ai",
+      "cek gaya bahasa ai",
+      "anti ai slop",
+      "pola tulisan robot",
+      "periksa bahasa inggris us uk",
+      "cek naskah id",
+      "humanizer prosa",
+      "ritme kalimat"
+    ],
+    "folder_pemilik_setara": [
+      "new idea",
+      "workflow-sastra",
+      "workflow-yt-gta6"
+    ]
+  },
+  {
+    "id": "rumus-omml-pptx-dan-eksakta",
+    "judul": "Patch Rumus Matematika Native OMML di PPTX & Verifikator Eksakta Python",
+    "proyek_asal": "workflow-belajar",
+    "domain": "D08_DOKUMEN_NASKAH_PEDAGOGI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Rumus PPTX: modul `<workspace>/workflow-belajar/tools/omml_pptx.py` | Hitung eksakta: `python \"<workspace>/workflow-belajar/tools/verifikasi_eksakta.py\" --help` | Ekstrak PPTX: `slide_text.py`",
+    "support": "`workflow-belajar/skills/resep-belajar/stoikiometri-cek-python/SKILL.md`.",
+    "check": "Render `.pptx` menjadi PNG lalu inspeksi visual persamaan OMML dengan `read_file`.",
+    "avoid": "Jaga isolasi penuh dari `<external>/UTEBEKUY`.",
+    "intent_keywords": [
+      "rumus matematika di pptx",
+      "equation powerpoint",
+      "omml pptx",
+      "latex ke powerpoint",
+      "verifikasi hitungan fisika kimia matematika",
+      "stoikiometri ph kuadrat",
+      "ekstrak teks pptx"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-belajar"
+    ]
+  },
+  {
+    "id": "rakit-presentasi-pptx-pdf",
+    "judul": "Perakit Slide Native `.pptx` Anti-Slop, Render Slide PNG, & Build DOCX/PDF",
+    "proyek_asal": "new idea",
+    "domain": "D08_DOKUMEN_NASKAH_PEDAGOGI",
+    "tier_portabilitas": "AMBIL_POLA",
+    "start": "PPTX: `python \"<workspace>/new idea/tools/rakit_pptx.py\" rakit ... --out \"<P>/deck.pptx\"` | DOCX: `build_docx.py` | PDF Deck Audit: `cek_deck_pdf.py`",
+    "support": "Skill `new idea/skills/presentasi/` (`resep-slide`, `komponen-tata-letak`, `palet-kurasi`, `font-packs`).",
+    "check": "Render setiap slide/halaman ke PNG (`render_pptx.py` / `pdf_to_images.py`) lalu periksa visual via `read_file`.",
+    "avoid": "Wajib arahkan semua keluaran ke folder proyek aktif; dilarang menulis berkas ke `new idea/` (kecuali koridor resmi `asisten-agy`/`cari-lomba` hanya ke `lomba/<L>/{kirim,berkas-panitia,guidebook.pdf,STATUS*.md,hasil.json}`).",
+    "intent_keywords": [
+      "rakit pptx",
+      "buat presentasi powerpoint",
+      "pitch deck pptx",
+      "render pptx ke png",
+      "audit deck pdf",
+      "build docx resmi",
+      "panduan pdf word",
+      "cek docx format ai"
+    ],
+    "folder_pemilik_setara": [
+      "new idea",
+      "workflow-sastra"
+    ]
+  },
+  {
+    "id": "kit-fisik-tulis-tangan",
+    "judul": "Generator Lembar Panduan Salin Tangan A4/A5 (`kemas_fisik_surat.py`)",
+    "proyek_asal": "workflow-surat",
+    "domain": "D08_DOKUMEN_NASKAH_PEDAGOGI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/workflow-surat/tools/kemas_fisik_surat.py\" --naskah \"<P>/surat.md\" --kertas a5 --spasi-mm 8",
+    "support": "Skill `workflow-surat/skills/kriya-surat-id/SKILL.md`.",
+    "check": "Buka PDF guide sheet yang dihasilkan via `read_file` untuk memastikan margin & batas kata per baris nyaman disalin.",
+    "avoid": "Pastikan teks yang disalin bebas placeholder.",
+    "intent_keywords": [
+      "tulis tangan",
+      "lembar panduan salin tangan",
+      "guide sheet pdf",
+      "spasi kertas a4 a5",
+      "format surat cetak",
+      "salin surat manual"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-surat"
+    ]
+  },
+  {
+    "id": "adu-buta-visual-abba",
+    "judul": "Adu Pasangan Juri Buta 2-Arah AB/BA & Penghenti Loop Anti-Osilasi",
+    "proyek_asal": "workflow-ai-art",
+    "domain": "D09_ARENA_JURI_KALIBRASI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Visual: `python \"<workspace>/workflow-ai-art/tools/adu_buta_visual.py\" siapkan ...` | Loop: `<workspace>/tools-workflow/template-starter/keputusan_putaran_starter.py`",
+    "support": "Pakai subagent `EnableWriteTools=False`, `Model=\"inherit\"`, dan path gambar netral (dilarang memakai `swarm` untuk juri).",
+    "check": "Wajib jalankan dua arah (`A vs B` dan `B vs A`) dan catat alasan sebelum skor.",
+    "avoid": "Jangan bocorkan nama varian, riwayat skor, atau konteks pembuat ke prompt juri.",
+    "intent_keywords": [
+      "adu buta ab ba",
+      "juri buta berpasangan",
+      "pairwise comparison",
+      "anti bias posisi",
+      "penghenti loop",
+      "deteksi osilasi skor",
+      "rollback skor puncak",
+      "keputusan putaran"
+    ],
+    "folder_pemilik_setara": [
+      "workflow-ai-art",
+      "workflow-infografis",
+      "new idea",
+      "workflow-roblox"
+    ]
+  },
+  {
+    "id": "audit-keamanan-dan-friksi-workflow",
+    "judul": "Audit Keamanan AST/Rahasia, Radar Friksi, & Memori Lintas-Workflow",
+    "proyek_asal": "tools-workflow",
+    "domain": "D10_META_WORKFLOW_TELEMETRI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/tools-workflow/penjaga_workflow.py\" \"<P>\" (atau `memori_lintas_workflow.py cari`, `radar_friksi.py`, `sapuan_ekosistem.py lokal`)",
+    "support": "Skill `/buat-workflow` (`<workspace>/.agents/skills/buat-workflow/SKILL.md`) & `<workspace>/otak/otak.py`.",
+    "check": "Pastikan `penjaga_workflow.py` mengembalikan `status: \"AMAN\"` dengan `0` temuan kritis.",
+    "avoid": "Jangan pernah mencetak atau menyalin token/API key ke file output.",
+    "intent_keywords": [
+      "audit keamanan workflow",
+      "cek rahasia unicode",
+      "invarian ast wf",
+      "radar friksi",
+      "cari keputusan lama",
+      "memori lintas workflow",
+      "sapuan ekosistem",
+      "rekap log prompt"
+    ],
+    "folder_pemilik_setara": [
+      "tools-workflow",
+      "ai-engineering-log"
+    ]
+  },
+  {
+    "id": "lomba-register-dan-handoff-asisten-agy",
+    "judul": "Pendaftaran Form Lomba, Bukti Follow IG, Cek AI Otomatis, & Handoff Paket Karya",
+    "proyek_asal": "asisten-agy",
+    "domain": "D06_SCRAPING_KOMPETITOR_PASAR",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "python \"<workspace>/asisten-agy/.agents/skills/lomba-register/scripts/sheet_lookup.py\" --query \"<lomba>\" --resolve && python \"<workspace>/asisten-agy/.agents/skills/lomba-register/scripts/profile_loader.py\" --json",
+    "support": "Ikuti `.agents/skills/lomba-register/SKILL.md` & `scripts/cek_ai_otomatis.py`; staging di `asisten-agy/data/scratch/lomba-register/runs/<slug>/` lalu sinkron langsung ke `new idea/lomba/<L>/kirim/`.",
+    "check": "Verifikasi `pre_submit.png` + URL form, lulus `tes_lomba_ig.py`, dan konfirmasi `kirim/` + `STATUS*.md` tersinkron tanpa menyentuh `draf/`/`riset/`/`_unduhan.json`.",
+    "avoid": "Dilarang klik Submit/bayar/bypass CAPTCHA tanpa konfirmasi eksplisit penulis, dilarang paralelkan `.ig_session`, dan dilarang menulis langsung ke `.ig_session/` atau `new idea/tools/`.",
+    "intent_keywords": [
+      "daftar form lomba",
+      "registrasi lomba",
+      "bukti follow ig",
+      "cek ai otomatis",
+      "emeterai turnitin kirim",
+      "handoff asisten agy",
+      "lomba register",
+      "post register sync"
+    ],
+    "folder_pemilik_setara": [
+      "asisten-agy",
+      "new idea"
+    ]
+  },
+  {
+    "id": "rea-bahasa-suara-benhanan",
+    "judul": "Voice DNA Pribadi Benhanan, Ekstraktor Stilometri, & Linter Anti-AI-Slop (`profil-bahasa`)",
+    "proyek_asal": "profil-bahasa",
+    "domain": "D08_DOKUMEN_NASKAH_PEDAGOGI",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "Baca `<workspace>/profil-bahasa/VOICE-DNA.md` + `JANGKAR-SUARA.md`, lalu audit dengan `python \"<workspace>/profil-bahasa/tools/cek_suara.py\" cek \"<file_atau_folder>\" --register R2`",
+    "support": "Skill `<workspace>/.agents/skills/suara-benhanan/SKILL.md`, `STILOMETRI-DATA.json`, `ekstrak_rea_bahasa.py`, & `new idea/tools/audit_ai.py` (read-only).",
+    "check": "Pastikan `cek_suara.py` berstatus `LOLOS` (`0` KRITIS, skor `>= 85`, `0` em-dash, `0` 'saya' di R2/R3/R4) dan `evaluasi-emas` `precision=1.0, recall=1.0`.",
+    "avoid": "Jangan meniru typo atau kata kasar chat `R1` ke naskah publik; jangan tambal kalimat AI lama (wajib pakai protokol Skeleton-to-Voice).",
+    "intent_keywords": [
+      "gaya bahasa benhanan",
+      "voice dna",
+      "suara pribadi",
+      "rea bahasa",
+      "natural anti ai",
+      "tulisan terlalu ai",
+      "cek suara",
+      "stilometri prompt",
+      "skrip suara benhanan",
+      "revisi bahasa blog"
+    ],
+    "folder_pemilik_setara": [
+      "profil-bahasa"
+    ]
+  },
+  {
+    "id": "extract-taste-canvas",
+    "judul": "Ekstraksi Rasa Visual Hidup (Living Taste Canvas), Grid Piksel, & Jembatan Token (`extract-taste`)",
+    "proyek_asal": "tools-workflow",
+    "domain": "D01_REVERSE_VISUAL",
+    "tier_portabilitas": "SIAP_PINJAM",
+    "start": "node \"~/.agents/skills/extract-taste/measure.mjs\" site|image <sumber> <tmp> -> bangun taste/<slug>/index.html -> node \".../measure.mjs\" check ... -> python \"<workspace>/tools-workflow/jembatan_taste.py\" ekstrak taste/<slug>/index.html --format <umum|palet-infografis|ppt|roblox-ui|dokumen>",
+    "support": "Skill global ~/.agents/skills/extract-taste/SKILL.md + tools-workflow/jembatan_taste.py (0-token) + panduan per workflow visual.",
+    "check": "Wajib lulus 'measure.mjs check' (0 problems, 1:1 solo screenshots dibandingkan dengan sumber) dan 'jembatan_taste.py ekstrak' menghasilkan token valid.",
+    "avoid": "Jalankan Chrome headless 1 sekuensial (RAM 11,7 GB); wajib .gitignore untuk source.*; DILARANG memakai output HTML sebagai poster final di workflow-infografis (tetap 100% Figma-First).",
+    "intent_keywords": [
+      "extract taste",
+      "ekstrak rasa visual",
+      "taste canvas",
+      "bedah gaya situs",
+      "ukur desain referensi",
+      "grid piksel",
+      "eyedropper warna",
+      "in the style of",
+      "tirukan gaya desain",
+      "ekstrak timing animasi",
+      "deck taste",
+      "jembatan taste"
+    ],
+    "folder_pemilik_setara": [
+      "tools-workflow",
+      "workflow-website",
+      "workflow-infografis"
+    ]
+  }
+]

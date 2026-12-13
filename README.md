@@ -13,13 +13,14 @@ Deterministic provenance, execution-transcript forensics, blind `AB/BA` evaluati
 
 ![Architecture](docs/architecture.svg)
 
-## 3-Stage Verifiable Scientific Pipeline
+## 4-Stage Closed-Loop Scientific Pipeline
 
 | Stage | Repository | Responsibility |
 |---|---|---|
 | Stage 1 · Acquisition | [`sci-lit-harvester`](https://github.com/ibenhanan5757-beep/sci-lit-harvester) | Multi-DB search, gap radar, snowballing, retraction check, writes `_manifest.json`, PDF & AST stoichiometry |
 | Stage 2 · Provenance & Eval | **`sci-agent-guard`** (this repo) | Consumes `_manifest.json` 1:1, audits JSONL execution traces, `AB/BA` blinding, `STOP@k`, FTS5 routing, stylometry |
 | Stage 3 · Visual Parity | [`rea-visual-verify`](https://github.com/ibenhanan5757-beep/rea-visual-verify) | CPU-only SSIM, EdgeIoU, CIELAB $\Delta E_{2000}$, INT8 DINOv2, infographic OKLab/OCR parity, Figma/vector mutation gate |
+| Stage 4 · Telemetry & Calibration | [`sci-eval-telemetry`](https://github.com/ibenhanan5757-beep/sci-eval-telemetry) | Stage-gate contracts, cohort-stratified human-vs-LLM calibration, mutation invariants, IDE friction scan, FTS5 memory |
 
 ## Why `sci-agent-guard`?
 

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite it using these metadata."
+title: "sci-agent-guard: Deterministic Provenance, Transcript Forensics, and Evaluation Guardrails for Agentic Scientific Workflows"
+type: software
+authors:
+  - family-names: El-Barqie
+    given-names: Benhanan
+    orcid: "https://orcid.org/0009-0006-9744-4223"
+    affiliation: "MAN Insan Cendekia Pekalongan, Indonesia"
+repository-code: "https://github.com/ibenhanan5757-beep/sci-agent-guard"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - scientific-workflows
+  - citation-verification
+  - compliance-theater
+  - agent-evaluation
+  - skill-routing
+  - stylometry

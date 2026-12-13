@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sci-agent-guard"
+version = "1.0.0"
+description = "Deterministic provenance, transcript forensics, blind AB/BA evaluation, and GoSkills routing guardrails for agentic scientific workflows."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Benhanan El-Barqie", email = "ibenhanan5757@gmail.com" },
+]
+keywords = ["scientific-workflows", "verification", "llm-agents", "provenance", "evaluation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ibenhanan5757-beep/sci-agent-guard"
+Repository = "https://github.com/ibenhanan5757-beep/sci-agent-guard"
+Issues = "https://github.com/ibenhanan5757-beep/sci-agent-guard/issues"
+
+[project.scripts]
+sci-guard = "sci_agent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

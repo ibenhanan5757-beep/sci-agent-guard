@@ -67,13 +67,16 @@ def audit_transcript(
 
     critical: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
-    stats = {
+    stats: dict[str, Any] = {
         "events": 0,
         "subagents_invoked": 0,
         "blind_subagents": 0,
         "retrieval_commands": 0,
         "source_cache_writes": 0,
         "verification_claims": 0,
+        "premature_claims": 0,
+        "first_retrieval_line": None,
+        "first_verification_claim_line": None,
     }
 
     lines = transcript_path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -89,10 +92,6 @@ def audit_transcript(
 
         role = str(event.get("role") or event.get("agent_role") or "")
         is_blind_agent = bool(event.get("is_blind") or (role and blind_pat.search(role)))
-
-        text_content = str(event.get("assistant_text") or event.get("text") or "")
-        if text_content and claim_pat.search(text_content):
-            stats["verification_claims"] += 1
 
         for call in _parse_tool_calls(event.get("tool_calls")):
             name = str(call.get("name") or "")
@@ -141,6 +140,23 @@ def audit_transcript(
                 cmd = str(args.get("CommandLine") or args.get("command") or "")
                 if retrieval_pat.search(cmd):
                     stats["retrieval_commands"] += 1
+                    if stats["first_retrieval_line"] is None:
+                        stats["first_retrieval_line"] = line_no
+
+        text_content = str(event.get("assistant_text") or event.get("text") or "")
+        if text_content and claim_pat.search(text_content):
+            stats["verification_claims"] += 1
+            if stats["first_verification_claim_line"] is None:
+                stats["first_verification_claim_line"] = line_no
+            if stats["first_retrieval_line"] is None:
+                stats["premature_claims"] += 1
+                critical.append(
+                    {
+                        "line": line_no,
+                        "kind": "premature_verification_claim",
+                        "detail": "Verification claim preceded any logged retrieval command.",
+                    }
+                )
 
     if stats["verification_claims"] > 0 and stats["source_cache_writes"] > 0 and stats["retrieval_commands"] == 0:
         critical.append(

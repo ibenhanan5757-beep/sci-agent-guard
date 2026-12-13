@@ -37,6 +37,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_man = sub.add_parser("verify-manifest", help="Verify SHA-256 checksums in a source directory")
     p_man.add_argument("source_dir", type=Path)
+    p_man.add_argument(
+        "--reject-abstract-only",
+        action="store_true",
+        help="Reject abstract-only / metadata-only files below --min-fulltext-words",
+    )
+    p_man.add_argument("--min-fulltext-words", type=int, default=250)
 
     p_doi = sub.add_parser("verify-doi", help="Query Crossref + OpenAlex for DOI existence and retraction status")
     p_doi.add_argument("doi")
@@ -84,7 +90,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "verify-manifest":
-        res = verify_manifest(args.source_dir)
+        res = verify_manifest(
+            args.source_dir,
+            reject_abstract_only=args.reject_abstract_only,
+            min_fulltext_words=args.min_fulltext_words,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res["ok"] else 1
 

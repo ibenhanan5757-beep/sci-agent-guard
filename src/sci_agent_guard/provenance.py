@@ -100,12 +100,29 @@ def _is_html_challenge(path: Path) -> bool:
     return has_html and has_gate
 
 
+def _is_abstract_only_stub(path: Path, meta: dict[str, Any], *, min_fulltext_words: int = 250) -> bool:
+    """Detect abstract-only / metadata-only files that clear byte-floor and HTML checks."""
+    fetcher = str(meta.get("fetcher") or "").lower()
+    if "abstract" in fetcher or "abstrak" in fetcher:
+        return True
+    try:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return False
+    head = text[:1024]
+    if re.search(r"(?i)(?:abstract[- ]only|bagian:\s*judul\s+dan\s+abstrak|metadata[- ]only)", head):
+        return True
+    return len(re.findall(r"\b\w+\b", text)) < min_fulltext_words
+
+
 def verify_manifest(
     source_dir: Path,
     *,
     manifest_filename: str = MANIFEST_FILENAME,
     min_bytes: int = 64,
     reject_html_challenges: bool = True,
+    reject_abstract_only: bool = False,
+    min_fulltext_words: int = 250,
 ) -> dict[str, Any]:
     """Verify that every non-manifest file in `source_dir` is registered with intact SHA-256."""
     manifest_path = source_dir / manifest_filename
@@ -118,6 +135,7 @@ def verify_manifest(
             "missing": [],
             "undersized": [],
             "html_challenges": [],
+            "abstract_only": [],
         }
 
     manifest = load_manifest(source_dir, manifest_filename)
@@ -128,6 +146,7 @@ def verify_manifest(
     missing: list[str] = []
     undersized: list[str] = []
     html_challenges: list[str] = []
+    abstract_only: list[str] = []
     verified_count = 0
 
     disk_files = {
@@ -156,6 +175,9 @@ def verify_manifest(
         if reject_html_challenges and _is_html_challenge(fpath):
             html_challenges.append(fname)
             continue
+        if reject_abstract_only and _is_abstract_only_stub(fpath, meta, min_fulltext_words=min_fulltext_words):
+            abstract_only.append(fname)
+            continue
         verified_count += 1
 
     ok = (
@@ -165,6 +187,7 @@ def verify_manifest(
         and not missing
         and not undersized
         and not html_challenges
+        and not abstract_only
     )
     return {
         "ok": ok,
@@ -175,6 +198,7 @@ def verify_manifest(
         "missing": missing,
         "undersized": undersized,
         "html_challenges": html_challenges,
+        "abstract_only": abstract_only,
     }
 
 

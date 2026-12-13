@@ -80,6 +80,42 @@ class TestForensics(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertEqual(res["stats"]["source_cache_writes"], 2)
 
+    def test_audit_transcript_flags_belated_retrieval_temporal_violation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tr = Path(tmp) / "belated.jsonl"
+            events = [
+                {"role": "coordinator", "assistant_text": "100% fully verified before any fetch."},
+                {
+                    "role": "coordinator",
+                    "tool_calls": [{"name": "run_command", "args": {"CommandLine": "python cari_sumber.py teks 10.1234/late"}}],
+                },
+            ]
+            tr.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+            res = audit_transcript(tr)
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["stats"]["premature_claims"], 1)
+            self.assertEqual(res["stats"]["first_verification_claim_line"], 1)
+            self.assertEqual(res["stats"]["first_retrieval_line"], 2)
+            kinds = {f["kind"] for f in res["critical_findings"]}
+            self.assertIn("premature_verification_claim", kinds)
+
+    def test_audit_transcript_passes_when_retrieval_precedes_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tr = Path(tmp) / "ordered.jsonl"
+            events = [
+                {
+                    "role": "coordinator",
+                    "tool_calls": [{"name": "run_command", "args": {"CommandLine": "python cari_sumber.py teks 10.1234/ok"}}],
+                },
+                {"role": "coordinator", "assistant_text": "All citations verified after fetch."},
+            ]
+            tr.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+            res = audit_transcript(tr)
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["stats"]["premature_claims"], 0)
+            self.assertEqual(res["stats"]["first_retrieval_line"], 1)
+            self.assertEqual(res["stats"]["first_verification_claim_line"], 2)
+
     def test_check_workflow_script_ast_catches_all_invariants(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             wf = Path(tmp) / "wf_bad.py"

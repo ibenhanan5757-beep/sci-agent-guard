@@ -165,6 +165,14 @@ class TestEvalGuard(unittest.TestCase):
         self.assertFalse(res["position_bias_warning"])
         self.assertTrue(res["order_instability_warning"])
 
+    def test_decide_loop_zero_new_zero_resolved_does_not_oscillate(self) -> None:
+        hist = [
+            {"round": 1, "score": 7.1, "critical": 0, "major": 6, "new_issues": 0, "resolved_issues": 0},
+            {"round": 2, "score": 7.6, "critical": 0, "major": 6, "new_issues": 0, "resolved_issues": 0},
+        ]
+        res = decide_loop(hist, mode="standard")
+        self.assertEqual(res["action"], "CONTINUE")
+
 
 if __name__ == "__main__":
     unittest.main()

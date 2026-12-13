@@ -94,6 +94,27 @@ class TestProvenance(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertEqual(res["html_challenges"], ["blocked.md"])
 
+    def test_verify_manifest_rejects_abstract_only_stubs_when_enabled(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src_dir = Path(tmp) / "teks"
+            src_dir.mkdir()
+            abs_file = src_dir / "abstract_stub.md"
+            abs_file.write_text(("Short abstract summary of findings without body text. " * 20).strip(), encoding="utf-8")
+            record_download(src_dir, abs_file, source_url="https://doi.org/10.1000/abs", fetcher="abstract-openalex")
+
+            # Default mode permits legacy short files; strict FM2 mode rejects them
+            self.assertTrue(verify_manifest(src_dir, reject_abstract_only=False)["ok"])
+            strict = verify_manifest(src_dir, reject_abstract_only=True)
+            self.assertFalse(strict["ok"])
+            self.assertEqual(strict["abstract_only"], ["abstract_stub.md"])
+
+            full_dir = Path(tmp) / "full"
+            full_dir.mkdir()
+            full_file = full_dir / "fulltext.md"
+            full_file.write_text(("Verified experimental sentence with empirical telemetry. " * 45).strip(), encoding="utf-8")
+            record_download(full_dir, full_file, source_url="https://doi.org/10.1000/full", fetcher="epmc-xml")
+            self.assertTrue(verify_manifest(full_dir, reject_abstract_only=True)["ok"])
+
     def test_normalize_number_token(self) -> None:
         self.assertEqual(normalize_number_token("21.6 %"), "21.6%")
         self.assertEqual(normalize_number_token("1,200.5"), "1200.5")

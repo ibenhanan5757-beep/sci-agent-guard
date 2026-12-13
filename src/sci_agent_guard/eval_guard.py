@@ -223,6 +223,7 @@ def decide_loop(history: list[dict[str, Any]], *, mode: str = "standard") -> dic
             and crit == 0
             and new_issues is not None
             and resolved_issues is not None
+            and int(new_issues) > 0
             and int(new_issues) >= int(resolved_issues)
         ):
             action = "STOP"
